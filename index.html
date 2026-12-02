@@ -6,55 +6,540 @@
     <title>Hà Nội: Bảo tàng Chiến sĩ Cách mạng bị địch bắt tù đày - Địa chỉ đỏ giáo dục truyền thống yêu nước</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,700;1,400&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
     <style>
         :root {
-            --text-color: #1f2937;
-            --muted-color: #6b7280;
-            --accent-color: #b91c1c;
-            --card-bg: rgba(255, 255, 255, 0.96);
-            --border-color: #e5e7eb;
+            --bg-paper: #fdfbf7;       /* Nền giấy tạp chí ấm áp */
+            --bg-cream: #f4efe6;       /* Nền khung trích dẫn / Sapo */
+            --text-main: #222222;
+            --text-muted: #66615b;
+            --accent-red: #9e1b1b;     /* Đỏ trầm lịch sử */
+            --accent-gold: #c59b27;    /* Vàng đồng sang trọng */
+            --border-subtle: #e5dec9;
         }
+
         * { box-sizing: border-box; margin: 0; padding: 0; }
-        
-        /* NỀN ẢNH CỐ ĐỊNH PHỦ MỜ SANG TRỌNG */
+
+        html { scroll-behavior: smooth; }
+
         body {
-            background: 
-                linear-gradient(rgba(17, 24, 39, 0.72), rgba(17, 24, 39, 0.82)),
-                url('test 4.jpg') no-repeat center center fixed;
-            background-size: cover;
-            color: var(--text-color);
+            background-color: var(--bg-paper);
+            color: var(--text-main);
             font-family: 'Be Vietnam Pro', sans-serif;
-            line-height: 1.8;
+            line-height: 1.85;
+            overflow-x: hidden;
             -webkit-font-smoothing: antialiased;
         }
 
-        /* THANH TIẾN ĐỘ ĐỌC BÀI Ở MÉP TRÊN CÙNG */
-        .progress-container {
+        /* THANH TIẾN ĐỘ ĐỌC BÀI */
+        .reading-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-red), var(--accent-gold));
+            z-index: 999;
+            transition: width 0.1s ease-out;
+        }
+
+        /* THANH ĐIỀU HƯỚNG NỔI TRÊN CÙNG */
+        .top-bar {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
-            height: 4px;
-            background: transparent;
-            z-index: 200;
+            padding: 14px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            transition: all 0.4s ease;
+            color: #ffffff;
         }
-        .progress-bar {
-            height: 4px;
-            background: var(--accent-color);
-            width: 0%;
-            transition: width 0.1s ease-out;
+        .top-bar.scrolled {
+            background-color: rgba(253, 251, 247, 0.95);
+            backdrop-filter: blur(10px);
+            color: var(--text-main);
+            border-bottom: 1px solid var(--border-subtle);
+            box-shadow: 0 2px 15px rgba(0,0,0,0.06);
+        }
+        .top-bar .series-tag {
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--accent-gold);
+        }
+        .top-bar.scrolled .series-tag { color: var(--accent-red); }
+        .top-bar .author-mini { font-size: 0.88rem; opacity: 0.9; }
+
+        /* 1. HERO COVER BANNER TOÀN MÀN HÌNH GIỐNG E-MAGAZINE */
+        .hero-cover {
+            position: relative;
+            width: 100%;
+            height: 92vh;
+            min-height: 600px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            overflow: hidden;
+            background-color: #111;
+        }
+        .hero-bg {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: url('test 4.jpg') no-repeat center center;
+            background-size: cover;
+            animation: slowZoom 22s infinite alternate ease-in-out;
+            filter: brightness(0.75);
+        }
+        @keyframes slowZoom {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.08); }
+        }
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                to bottom,
+                rgba(0, 0, 0, 0.35) 0%,
+                rgba(0, 0, 0, 0.25) 45%,
+                rgba(18, 15, 12, 0.92) 100%
+            );
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            padding: 0 24px 64px;
+            text-align: center;
+            color: #ffffff;
+        }
+        .hero-badge {
+            display: inline-block;
+            padding: 6px 16px;
+            border: 1px solid var(--accent-gold);
+            color: var(--accent-gold);
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            background: rgba(0, 0, 0, 0.4);
+        }
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 800;
+            line-height: 1.25;
+            margin-bottom: 22px;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.6);
+        }
+        .hero-meta {
+            font-size: 0.95rem;
+            color: #e5e7eb;
+            letter-spacing: 0.5px;
+        }
+        .hero-meta span { margin: 0 8px; color: var(--accent-gold); }
+        .scroll-hint {
+            margin-top: 28px;
+            font-size: 0.8rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.7);
+            animation: bounce 2s infinite;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(6px); }
         }
 
-        /* HEADER HIỆU ỨNG KÍNH MỜ */
-        header {
-            background-color: rgba(255, 255, 255, 0.92);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid var(--border-color);
-            padding: 1rem 0;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+        /* 2. KHỐI SAPO MỞ ĐẦU ĐẶC TRƯNG LONGFORM */
+        .sapo-section {
+            background-color: var(--bg-cream);
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 56px 24px;
         }
-        .nav-container {
+        .sapo-box {
+            max-width: 760px;
+            margin: 0 auto;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.32rem;
+            line-height: 1.75;
+            color: #1f1d1a;
+            text-align: center;
+            position: relative;
+        }
+        .sapo-box::before {
+            content: "✦";
+            display: block;
+            color: var(--accent-red);
+            font-size: 1.4rem;
+            margin-bottom: 16px;
+        }
+        .hero-caption-note {
+            max-width: 760px;
+            margin: 20px auto 0;
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-style: italic;
+        }
+
+        /* 3. NỘI DUNG BÀI VIẾT CHÍNH */
+        .story-wrapper {
+            padding: 40px 0 90px;
+        }
+        .text-column {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        .text-column p {
+            font-size: 1.08rem;
+            margin-bottom: 24px;
+            text-align: justify;
+            color: #262626;
+        }
+
+        /* CHỮ CÁI ĐẦU ĐOẠN LỚN (DROP CAP) */
+        .drop-cap::first-letter {
+            float: left;
+            font-family: 'Playfair Display', serif;
+            font-size: 4.2rem;
+            line-height: 0.85;
+            padding-top: 4px;
+            padding-right: 14px;
+            padding-bottom: 4px;
+            color: var(--accent-red);
+            font-weight: 700;
+        }
+
+        /* TIÊU ĐỀ CHƯƠNG CÓ SỐ THỨ TỰ NGHỆ THUẬT */
+        .chapter-heading {
+            position: relative;
+            margin: 64px 0 28px;
+            padding-top: 18px;
+        }
+        .chapter-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: rgba(158, 27, 27, 0.12);
+            line-height: 1;
+            position: absolute;
+            top: -12px;
+            left: -10px;
+            z-index: 0;
+            user-select: none;
+        }
+        .chapter-heading h2 {
+            position: relative;
+            z-index: 1;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.85rem;
+            font-weight: 700;
+            color: var(--accent-red);
+            line-height: 1.3;
+        }
+        .chapter-line {
+            width: 60px;
+            height: 3px;
+            background-color: var(--accent-gold);
+            margin-top: 12px;
+        }
+
+        /* ẢNH TRÀN KHUNG RỘNG (WIDE MEDIA BREAKOUT) */
+        .wide-figure {
+            max-width: 980px;
+            margin: 44px auto;
+            padding: 0 20px;
+        }
+        .wide-figure .img-frame {
+            overflow: hidden;
+            border-radius: 6px;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.14);
+        }
+        .wide-figure img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .wide-figure:hover img {
+            transform: scale(1.025);
+        }
+        .wide-figure figcaption {
+            margin-top: 12px;
+            text-align: center;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-style: italic;
+        }
+
+        /* KHUNG TRÍCH DẪN NHÂN VẬT KIỂU TẠP CHÍ */
+        .magazine-quote {
+            margin: 40px 0;
+            padding: 32px 36px;
+            background-color: var(--bg-cream);
+            border-top: 2px solid var(--accent-red);
+            border-bottom: 2px solid var(--accent-gold);
+            position: relative;
+        }
+        .magazine-quote::before {
+            content: "“";
+            font-family: 'Playfair Display', serif;
+            font-size: 4.5rem;
+            color: var(--accent-red);
+            opacity: 0.25;
+            position: absolute;
+            top: -10px;
+            left: 16px;
+            line-height: 1;
+        }
+        .magazine-quote p {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.24rem !important;
+            line-height: 1.7;
+            color: #1a1816;
+            margin-bottom: 14px !important;
+            text-align: left !important;
+        }
+        .magazine-quote cite {
+            display: block;
+            font-family: 'Be Vietnam Pro', sans-serif;
+            font-style: normal;
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: var(--accent-red);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* CHỮ KÝ TÁC GIẢ CUỐI BÀI */
+        .end-credit {
+            margin-top: 56px;
+            padding-top: 28px;
+            border-top: 1px solid var(--border-subtle);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .end-tags span {
+            display: inline-block;
+            background: var(--bg-cream);
+            border: 1px solid var(--border-subtle);
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            margin-right: 6px;
+        }
+        .author-sign {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        /* HIỆU ỨNG LƯỚT HIỆN MƯỢT MÀ */
+        .reveal {
+            opacity: 0;
+            transform: translateY(32px);
+            transition: opacity 0.8s ease-out, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        footer {
+            background-color: #1a1816;
+            color: #a8a29e;
+            text-align: center;
+            padding: 36px 20px;
+            font-size: 0.88rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero-cover { height: 80vh; }
+            .hero-title { font-size: 2rem; }
+            .sapo-box { font-size: 1.15rem; }
+            .chapter-heading h2 { font-size: 1.5rem; }
+            .magazine-quote { padding: 24px 20px; }
+            .text-column p { text-align: left; font-size: 1.02rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="reading-progress" id="progressBar"></div>
+
+    <!-- THANH ĐIỀU HƯỚNG -->
+    <nav class="top-bar" id="topBar">
+        <div class="series-tag">E-Magazine • Ký ức Lịch sử</div>
+        <div class="author-mini">Bài: Nguyễn Phương • Ảnh: Mai Phương</div>
+    </nav>
+
+    <!-- 1. ẢNH BÌA TOÀN MÀN HÌNH (HERO COVER) -->
+    <header class="hero-cover">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="hero-badge">Địa chỉ đỏ • Phú Xuyên, Hà Nội</div>
+            <h1 class="hero-title">Bảo tàng Chiến sĩ Cách mạng bị địch bắt tù đày: Địa chỉ đỏ giáo dục truyền thống yêu nước</h1>
+            <div class="hero-meta">
+                Thực hiện: <strong>Nguyễn Phương</strong> <span>•</span> Ảnh: <strong>Mai Phương</strong>
+            </div>
+            <div class="scroll-hint">↓ Cuộn xuống để khám phá</div>
+        </div>
+    </header>
+
+    <!-- 2. SAPO MỞ ĐẦU -->
+    <section class="sapo-section">
+        <div class="sapo-box reveal">
+            Bảo tàng Chiến sĩ Cách mạng bị địch bắt tù đày nằm tại thôn Nam Quất, xã Nam Triều, huyện Phú Xuyên, Hà Nội là nơi lưu giữ hơn 4.000 hiện vật, kỷ vật và tư liệu về những chiến sĩ cách mạng từng bị giam cầm trong các nhà tù đế quốc. Mỗi hiện vật nơi đây là một lời nhắc nhở sâu sắc rằng hòa bình hôm nay được đánh đổi bằng biết bao máu xương, từ đó bồi đắp lòng biết ơn, niềm tự hào và trách nhiệm cho các thế hệ sau.
+        </div>
+        <div class="hero-caption-note reveal">
+            Ảnh bìa: Cựu chiến binh Nguyễn Đình Quốc giới thiệu các hiện vật, kỷ vật tại Bảo tàng (Ảnh: Mai Phương)
+        </div>
+    </section>
+
+    <!-- 3. NỘI DUNG CHÍNH -->
+    <main class="story-wrapper">
+        
+        <!-- CHƯƠNG 1 -->
+        <div class="text-column">
+            <div class="chapter-heading reveal">
+                <span class="chapter-number">01</span>
+                <h2>Nơi ký ức bắt đầu</h2>
+                <div class="chapter-line"></div>
+            </div>
+
+            <p class="drop-cap reveal">
+                Nằm giữa vùng quê thanh bình của thôn Nam Quất, xã Nam Triều, huyện Phú Xuyên, Hà Nội, Bảo tàng Chiến sĩ Cách mạng bị địch bắt tù đày là nơi lưu giữ những chứng tích chân thực về một thời chiến tranh đầy mất mát nhưng cũng rất đỗi hào hùng. Bảo tàng chính thức được thành lập vào tháng 10/2006 và được xây dựng trên diện tích gần 2.000m² bởi chính các cựu tù chính trị. Bảo tàng là kết tinh của hàng chục năm tìm kiếm, sưu tầm và gìn giữ những hiện vật, chứng tích từ nhiều nhà tù địch trên cả nước, trong đó nhà tù Phú Quốc là nguồn hiện vật chủ yếu.
+            </p>
+        </div>
+
+        <!-- ẢNH RỘNG 2: test 5.jpg -->
+        <figure class="wide-figure reveal">
+            <div class="img-frame">
+                <img src="test 5.jpg" alt="Cựu chiến binh Lâm Văn Bảng chia sẻ quá trình thành lập Bảo tàng">
+            </div>
+            <figcaption>Cựu chiến binh Lâm Văn Bảng chia sẻ quá trình thành lập Bảo tàng (Ảnh: Mai Phương)</figcaption>
+        </figure>
+
+        <div class="text-column">
+            <p class="reveal">
+                Tại Bảo tàng Chiến sĩ Cách mạng bị địch bắt tù đày, hơn 4.000 hiện vật được bố trí thành 10 khu trưng bày theo từng chủ đề, tái hiện cuộc sống trong lao tù, các hình thức tra tấn của địch và quá trình đấu tranh của các chiến sĩ cách mạng. Theo bác Lâm Văn Bảng - Giám đốc Bảo tàng, để hình thành không gian trưng bày này, các cựu chiến sĩ đã tự bỏ công sức và kinh phí trong nhiều năm.
+            </p>
+
+            <blockquote class="magazine-quote reveal">
+                <p>Trước kia khu ngoài là ruộng. Các bác đã ngoài bảy mươi, tám mươi tuổi vẫn tự san nền, đổ đất, khuôn gạch, góp từng đồng tiền tiết kiệm để xây dựng Bảo tàng.</p>
+                <cite>— Cựu chiến binh Lâm Văn Bảng, Giám đốc Bảo tàng</cite>
+            </blockquote>
+
+            <p class="reveal">
+                Hiện nay, Bảo tàng đón nhiều đoàn học sinh, sinh viên, cựu chiến binh và du khách trong và ngoài nước đến tham quan. Với bác Lâm Văn Bảng, Bảo tàng không đơn thuần là nơi lưu giữ hiện vật mà là tâm nguyện cả đời: <em>“Các bác làm lên Bảo tàng chỉ mong mọi người hiểu rằng chúng ta có được cuộc sống hôm nay là nhờ sự hy sinh vô bờ bến của cả một dân tộc”</em>, bác chia sẻ.
+            </p>
+
+            <!-- CHƯƠNG 2 -->
+            <div class="chapter-heading reveal">
+                <span class="chapter-number">02</span>
+                <h2>Vết tích kể chuyện không lời</h2>
+                <div class="chapter-line"></div>
+            </div>
+
+            <p class="reveal">
+                Các hiện vật tại Bảo tàng Chiến sĩ Cách mạng bị địch bắt tù đày chủ yếu do các cựu chiến sĩ và gia đình đồng đội trao tặng. Hiện vật khá đa dạng, gồm áo tù, cùm sắt, bát ăn cơm bằng nhôm, thư viết trong ngục, nhật ký, ảnh tư liệu, dụng cụ tra tấn và nhiều kỷ vật cá nhân được lưu giữ qua nhiều năm. Trong đó, có cả những mẩu tóc, mảnh vải và vật dụng nhỏ gắn với ký ức của những người đã hy sinh. Dù nhiều hiện vật đã phai màu, hoen gỉ hoặc sờn cũ, chúng vẫn giữ nguyên giá trị bởi đây là những chứng tích trực tiếp phản ánh đời sống và cuộc đấu tranh của các chiến sĩ cách mạng trong nhà tù địch.
+            </p>
+
+            <p class="reveal">
+                Nhìn vào những hiện vật ấy, bác Nguyễn Văn Khải, một cựu tù chính trị, đã nhớ lại người đồng đội năm xưa tên Dương Bá Ngải - người từng ở cùng phòng giam và trực tiếp tổ chức đào hầm vượt ngục. Theo bác Khải, khi kế hoạch bị phát hiện, bác Dương Bá Ngải bị địch tra tấn nhưng không khai báo, quyết giữ bí mật để bảo vệ đồng đội và sau đó hy sinh. Bác Khải là người trực tiếp chôn cất đồng đội của mình trong điều kiện hết sức khắc nghiệt. Nhiều năm sau, câu chuyện ấy vẫn được bác kể lại như một phần ký ức không thể quên. Với những cựu chiến sĩ, mỗi hiện vật trong Bảo tàng không chỉ là đồ lưu niệm, mà còn gắn với tên tuổi và sự hy sinh của những đồng đội đã nằm lại.
+            </p>
+        </div>
+
+        <!-- ẢNH RỘNG 3: test 6.jpg -->
+        <figure class="wide-figure reveal">
+            <div class="img-frame">
+                <img src="test 6.jpg" alt="Một số hiện vật tiêu biểu tại Bảo tàng">
+            </div>
+            <figcaption>Một số hiện vật tiêu biểu tại Bảo tàng (Ảnh: Mai Phương)</figcaption>
+        </figure>
+
+        <!-- CHƯƠNG 3 -->
+        <div class="text-column">
+            <div class="chapter-heading reveal">
+                <span class="chapter-number">03</span>
+                <h2>Từ đau thương đến niềm tự hào</h2>
+                <div class="chapter-line"></div>
+            </div>
+
+            <p class="reveal">
+                Đối với nhiều người, chiến tranh gắn với mất mát và đau thương. Tuy nhiên, khi tham quan Bảo tàng Chiến sĩ Cách mạng bị địch bắt tù đày, điều đọng lại rõ nét hơn cả là tinh thần kiên trung của những chiến sĩ cách mạng trong hoàn cảnh tù đày. Dù bị giam giữ, chia cắt và tra tấn, các chiến sĩ vẫn giữ vững bí mật tổ chức, chấp nhận hy sinh để bảo vệ đồng đội. <em>“Cuối cùng, giữ một mục đích trung thành với Đảng, với Tổ quốc, với nhân dân, với quân đội”</em>, bác Nguyễn Văn Khải chia sẻ.
+            </p>
+
+            <p class="reveal">
+                Sau nhiều năm xây dựng và gìn giữ Bảo tàng, điều bác Lâm Văn Bảng luôn nhấn mạnh là trách nhiệm của thế hệ trẻ đối với đất nước.
+            </p>
+
+            <blockquote class="magazine-quote reveal">
+                <p>Giang sơn này, đất nước này có vươn mình trong kỷ nguyên mới hay không, có sánh vai với các cường quốc năm châu được hay không là nhờ vào thế hệ trẻ. Nhiệm vụ của các bác đã hoàn thành, còn nhiệm vụ của các cháu là học thật tốt để xây dựng và bảo vệ đất nước.</p>
+                <cite>— Cựu chiến binh Lâm Văn Bảng xúc động nhắn nhủ</cite>
+            </blockquote>
+
+            <p class="reveal">
+                Từ những câu chuyện và hiện vật được lưu giữ tại Bảo tàng, người xem có thể hiểu rõ hơn giá trị của hòa bình, độc lập dân tộc và sự hy sinh của các thế hệ đi trước. Không chỉ lưu giữ ký ức chiến tranh, nơi đây còn góp phần bồi đắp lòng biết ơn, niềm tự hào và ý thức trách nhiệm đối với thế hệ trẻ hôm nay.
+            </p>
+
+            <div class="end-credit reveal">
+                <div class="end-tags">
+                    <span>#BảoTàngChiếnSĩCáchMạng</span>
+                    <span>#ĐịaChỉĐỏ</span>
+                    <span>#PhúXuyên</span>
+                </div>
+                <div class="author-sign">Nguyễn Phương</div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2026 Tác phẩm E-Magazine của Nguyễn Phương. Xuất bản trên GitHub Pages.</p>
+    </footer>
+
+    <script>
+        // 1. Thanh tiến độ đọc bài & đổi màu thanh điều hướng khi cuộn
+        const topBar = document.getElementById('topBar');
+        const progressBar = document.getElementById('progressBar');
+
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY || document.documentElement.scrollTop;
+            const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            progressBar.style.width = ((scrollTop / docHeight) * 100) + '%';
+
+            if (scrollTop > 120) {
+                topBar.classList.add('scrolled');
+            } else {
+                topBar.classList.remove('scrolled');
+            }
+        });
+
+        // 2. Hiệu ứng trượt hiện mượt mà từng khối nội dung
+        const reveals = document.querySelectorAll('.reveal');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        reveals.forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>

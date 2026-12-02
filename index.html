@@ -9,232 +9,52 @@
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,700;1,400&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-color: #faf9f6;
             --text-color: #1f2937;
             --muted-color: #6b7280;
             --accent-color: #b91c1c;
-            --card-bg: #ffffff;
+            --card-bg: rgba(255, 255, 255, 0.96);
             --border-color: #e5e7eb;
         }
         * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        /* NỀN ẢNH CỐ ĐỊNH PHỦ MỜ SANG TRỌNG */
         body {
-            background-color: var(--bg-color);
+            background: 
+                linear-gradient(rgba(17, 24, 39, 0.72), rgba(17, 24, 39, 0.82)),
+                url('test 4.jpg') no-repeat center center fixed;
+            background-size: cover;
             color: var(--text-color);
             font-family: 'Be Vietnam Pro', sans-serif;
             line-height: 1.8;
             -webkit-font-smoothing: antialiased;
         }
+
+        /* THANH TIẾN ĐỘ ĐỌC BÀI Ở MÉP TRÊN CÙNG */
+        .progress-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: transparent;
+            z-index: 200;
+        }
+        .progress-bar {
+            height: 4px;
+            background: var(--accent-color);
+            width: 0%;
+            transition: width 0.1s ease-out;
+        }
+
+        /* HEADER HIỆU ỨNG KÍNH MỜ */
         header {
-            background-color: var(--card-bg);
+            background-color: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(10px);
             border-bottom: 1px solid var(--border-color);
             padding: 1rem 0;
             position: sticky;
             top: 0;
             z-index: 100;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
         }
         .nav-container {
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 0 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .brand {
-            font-weight: 700;
-            font-size: 1.05rem;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            color: var(--accent-color);
-        }
-        .author-tag { font-size: 0.9rem; color: var(--muted-color); }
-        .article-container {
-            max-width: 780px;
-            margin: 40px auto 80px;
-            padding: 0 20px;
-        }
-        .category {
-            display: inline-block;
-            color: var(--accent-color);
-            font-weight: 700;
-            font-size: 0.85rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 12px;
-        }
-        h1.article-title {
-            font-family: 'Merriweather', serif;
-            font-size: 2.15rem;
-            line-height: 1.35;
-            font-weight: 700;
-            margin-bottom: 18px;
-            color: #111827;
-        }
-        .article-sapo {
-            font-size: 1.12rem;
-            font-weight: 500;
-            color: #374151;
-            margin-bottom: 24px;
-            line-height: 1.65;
-        }
-        .meta-info {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 14px;
-            font-size: 0.9rem;
-            color: var(--muted-color);
-            padding-bottom: 20px;
-            border-bottom: 1px solid var(--border-color);
-            margin-bottom: 28px;
-        }
-        .audio-box {
-            background-color: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-left: 4px solid var(--accent-color);
-            border-radius: 8px;
-            padding: 18px 20px;
-            margin: 28px 0 32px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
-        }
-        .audio-title {
-            font-size: 0.95rem;
-            font-weight: 700;
-            margin-bottom: 10px;
-            color: #111827;
-        }
-        audio { width: 100%; height: 40px; outline: none; }
-        .audio-note { font-size: 0.82rem; color: var(--muted-color); margin-top: 8px; }
-        figure.article-figure { margin: 32px 0; }
-        figure.article-figure img {
-            width: 100%;
-            height: auto;
-            border-radius: 6px;
-            display: block;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.06);
-        }
-        figcaption {
-            font-size: 0.88rem;
-            color: var(--muted-color);
-            margin-top: 10px;
-            text-align: center;
-            font-style: italic;
-        }
-        .article-body p {
-            font-size: 1.06rem;
-            margin-bottom: 22px;
-            text-align: justify;
-        }
-        .article-body h2 {
-            font-family: 'Merriweather', serif;
-            font-size: 1.45rem;
-            margin: 40px 0 18px;
-            color: #111827;
-            border-left: 4px solid var(--accent-color);
-            padding-left: 12px;
-        }
-        blockquote {
-            margin: 30px 0;
-            padding: 20px 24px;
-            background-color: #f3f4f6;
-            border-left: 4px solid #111827;
-            font-family: 'Merriweather', serif;
-            font-style: italic;
-            font-size: 1.1rem;
-            line-height: 1.7;
-            color: #1f2937;
-        }
-        blockquote cite {
-            display: block;
-            margin-top: 10px;
-            font-family: 'Be Vietnam Pro', sans-serif;
-            font-style: normal;
-            font-size: 0.9rem;
-            font-weight: 700;
-            color: var(--muted-color);
-        }
-        .author-signature {
-            text-align: right;
-            font-weight: 700;
-            font-size: 1.05rem;
-            margin-top: 32px;
-            color: #111827;
-        }
-        footer {
-            text-align: center;
-            padding: 30px 20px;
-            border-top: 1px solid var(--border-color);
-            color: var(--muted-color);
-            font-size: 0.9rem;
-            background-color: var(--card-bg);
-        }
-        @media (max-width: 640px) {
-            h1.article-title { font-size: 1.65rem; }
-            .article-body p { font-size: 1rem; text-align: left; }
-        }
-    </style>
-</head>
-<body>
-    <header>
-        <div class="nav-container">
-            <div class="brand">Phóng sự Đa phương tiện</div>
-            <div class="author-tag">Tác giả: Nguyễn Phương</div>
-        </div>
-    </header>
-
-    <main class="article-container">
-        <span class="category">Văn hóa • Lịch sử • Hà Nội</span>
-        
-        <h1 class="article-title">Hà Nội: Bảo tàng Chiến sĩ Cách mạng bị địch bắt tù đày - Địa chỉ đỏ giáo dục truyền thống yêu nước</h1>
-        
-        <p class="article-sapo">
-            Bảo tàng Chiến sĩ Cách mạng bị địch bắt tù đày nằm tại thôn Nam Quất, xã Nam Triều, huyện Phú Xuyên, Hà Nội là nơi lưu giữ hơn 4.000 hiện vật, kỷ vật và tư liệu về những chiến sĩ cách mạng từng bị giam cầm trong các nhà tù đế quốc. Mỗi hiện vật nơi đây là một lời nhắc nhở sâu sắc rằng hòa bình hôm nay được đánh đổi bằng biết bao máu xương, từ đó bồi đắp lòng biết ơn, niềm tự hào và trách nhiệm cho các thế hệ sau.
-        </p>
-
-        <div class="meta-info">
-            <span><strong>Thực hiện:</strong> Nguyễn Phương</span>
-            <span>•</span>
-            <span><strong>Ảnh:</strong> Mai Phương</span>
-            <span>•</span>
-            <span><strong>Địa điểm:</strong> Phú Xuyên, Hà Nội</span>
-        </div>
-
-        <!-- AUDIO CHÍNH ĐẦU BÀI -->
-        <div class="audio-box">
-            <div class="audio-title">🎧 Nghe tác phẩm / Ghi âm phỏng vấn tại Bảo tàng</div>
-            <audio controls>
-                <source src="audio-1.mp3" type="audio/mpeg">
-                Trình duyệt của bạn không hỗ trợ phát âm thanh.
-            </audio>
-            <div class="audio-note">Tư liệu âm thanh thực tế tại Bảo tàng Chiến sĩ Cách mạng bị địch bắt tù đày</div>
-        </div>
-
-        <!-- ẢNH 1 -->
-        <figure class="article-figure">
-            <img src="anh-1.jpg" alt="Cựu chiến binh Nguyễn Đình Quốc giới thiệu các hiện vật, kỷ vật tại Bảo tàng">
-            <figcaption>Cựu chiến binh Nguyễn Đình Quốc giới thiệu các hiện vật, kỷ vật tại Bảo tàng (Ảnh: Mai Phương)</figcaption>
-        </figure>
-
-        <div class="article-body">
-            <h2>Nơi ký ức bắt đầu</h2>
-            
-            <p>
-                Nằm giữa vùng quê thanh bình của thôn Nam Quất, xã Nam Triều, huyện Phú Xuyên, Hà Nội, Bảo tàng Chiến sĩ Cách mạng bị địch bắt tù đày là nơi lưu giữ những chứng tích chân thực về một thời chiến tranh đầy mất mát nhưng cũng rất đỗi hào hùng. Bảo tàng chính thức được thành lập vào tháng 10/2006 và được xây dựng trên diện tích gần 2.000m² bởi chính các cựu tù chính trị. Bảo tàng là kết tinh của hàng chục năm tìm kiếm, sưu tầm và gìn giữ những hiện vật, chứng tích từ nhiều nhà tù địch trên cả nước, trong đó nhà tù Phú Quốc là nguồn hiện vật chủ yếu.
-            </p>
-
-            <!-- ẢNH 2 -->
-            <figure class="article-figure">
-                <img src="anh-2.jpg" alt="Cựu chiến binh Lâm Văn Bảng chia sẻ quá trình thành lập Bảo tàng">
-                <figcaption>Cựu chiến binh Lâm Văn Bảng chia sẻ quá trình thành lập Bảo tàng (Ảnh: Mai Phương)</figcaption>
-            </figure>
-
-            <p>
-                Tại Bảo tàng Chiến sĩ Cách mạng bị địch bắt tù đày, hơn 4.000 hiện vật được bố trí thành 10 khu trưng bày theo từng chủ đề, tái hiện cuộc sống trong lao tù, các hình thức tra tấn của địch và quá trình đấu tranh của các chiến sĩ cách mạng. Theo bác Lâm Văn Bảng - Giám đốc Bảo tàng, để hình thành không gian trưng bày này, các cựu chiến sĩ đã tự bỏ công sức và kinh phí trong nhiều năm.
-            </p>
-
-            <blockquote>
-                “Trước kia khu ngoài là ruộng. Các bác đã ngoài bảy mươi, tám mươi tuổi vẫn tự san nền, đổ đất, khuôn gạch, góp từng đồng tiền tiết kiệm để xây dựng Bảo tàng.”
-                <cite>— Cựu chiến binh Lâm Văn Bảng, Giám đốc Bảo tàng</cite>
-            </blockquote>
-
-            <p>
-                Hiện nay, Bảo tàng đón nhiều đoàn học sinh, sinh viên, cựu chiến binh và du khách trong và ngoài nước đến tham quan. Với bác Lâm Văn Bảng, Bảo tàng không đơn thuần là nơi lưu giữ hiện vật mà là tâm nguyện cả đời: <em>“Các bác làm lên Bảo tàng chỉ mong mọi người hiểu rằng chúng ta có được cuộc sống hôm nay là nhờ sự hy sinh vô bờ bến
